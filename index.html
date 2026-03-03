@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PawMatch – Find Your Dog's Perfect Playdate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="logo" onclick="window.scrollTo(0,0);return false;">
+        <div class="logo-icon">🐾</div>
+        <span class="logo-text">Paw<span>Match</span></span>
+      </a>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" onclick="scrollToGrid()">Browse Dogs</button>
+        <button class="btn btn-primary" onclick="openCreateModal()">＋ Add Your Dog</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">🌿 India's Favourite Dog Playdate App</div>
+      <h1>Find Your Dog's<br/><em>Perfect Match</em></h1>
+      <p>Connect with local dog owners, arrange fun playdates, and build a community of happy, social pups in your neighbourhood.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="openCreateModal()">🐕 Create Dog Profile</button>
+        <button class="btn btn-ghost" onclick="scrollToGrid()">Browse Profiles</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num" id="stat-dogs">0</div><div class="stat-label">Dogs Listed</div></div>
+        <div class="stat"><div class="stat-num" id="stat-breeds">0</div><div class="stat-label">Breeds</div></div>
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free Forever</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="paw-float">🐶</div>
+    </div>
+  </section>
+
+  <!-- ===== FILTER BAR ===== -->
+  <div class="filter-bar-wrap" id="filter-bar">
+    <div class="filter-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search by dog name…" oninput="applyFilters()"/>
+      </div>
+      <select class="filter-select" id="filter-breed" onchange="applyFilters()">
+        <option value="">All Breeds</option>
+      </select>
+      <select class="filter-select" id="filter-size" onchange="applyFilters()">
+        <option value="">Any Size</option>
+        <option value="small">Small</option>
+        <option value="medium">Medium</option>
+        <option value="large">Large</option>
+      </select>
+      <select class="filter-select" id="filter-gender" onchange="applyFilters()">
+        <option value="">Any Gender</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+      <select class="filter-select" id="filter-age" onchange="applyFilters()">
+        <option value="">Any Age</option>
+        <option value="puppy">Puppy (0–1 yr)</option>
+        <option value="young">Young (1–3 yrs)</option>
+        <option value="adult">Adult (3–7 yrs)</option>
+        <option value="senior">Senior (7+ yrs)</option>
+      </select>
+      <span class="filter-count" id="filter-count"></span>
+      <button class="clear-filters" id="clear-btn" onclick="clearFilters()">✕ Clear</button>
+    </div>
+  </div>
+
+  <!-- ===== MAIN GRID ===== -->
+  <main>
+    <div id="profile-grid" class="profile-grid"></div>
+  </main>
+
+  <!-- ===== DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="detail-modal" onclick="closeDetailModal(event)">
+    <div class="modal" id="detail-modal-inner">
+      <button class="modal-close" onclick="closeModal('detail-modal')">✕</button>
+      <div class="modal-photo-wrap">
+        <div class="modal-no-photo" id="dm-no-photo">🐶</div>
+        <img id="dm-photo" class="modal-photo" src="" alt="" style="display:none;"/>
+        <div class="modal-photo-overlay" id="dm-overlay" style="display:none;"></div>
+        <div class="modal-photo-title" id="dm-title-wrap" style="display:none;">
+          <h2 id="dm-dogname"></h2>
+          <p id="dm-breed-age"></p>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="dm-name-nophoto" style="margin-bottom:16px;display:none;">
+          <div class="dm-name-fallback" id="dm-dogname2"></div>
+          <div class="dm-sub-fallback" id="dm-breed-age2"></div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Dog Details</div>
+          <div class="detail-grid">
+            <div class="detail-item"><div class="detail-label">Breed</div><div class="detail-value" id="dm-breed"></div></div>
+            <div class="detail-item"><div class="detail-label">Age</div><div class="detail-value" id="dm-age"></div></div>
+            <div class="detail-item"><div class="detail-label">Gender</div><div class="detail-value" id="dm-gender"></div></div>
+            <div class="detail-item"><div class="detail-label">Size</div><div class="detail-value" id="dm-size"></div></div>
+          </div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Personality</div>
+          <p class="desc-text" id="dm-desc"></p>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Contact Owner for a Playdate</div>
+          <div class="contact-box">
+            <div class="contact-icon">👤</div>
+            <div class="contact-info">
+              <div class="contact-name" id="dm-owner"></div>
+              <div class="contact-phone" id="dm-phone"></div>
+              <div class="contact-addr" id="dm-addr"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FORM MODAL ===== -->
+  <div class="modal-overlay" id="form-modal" onclick="closeFormModal(event)">
+    <div class="modal form-modal">
+      <button class="modal-close" onclick="closeModal('form-modal')">✕</button>
+      <div class="form-header">
+        <div class="form-header-icon">🐾</div>
+        <div>
+          <h2 id="form-title">Create Dog Profile</h2>
+          <p id="form-subtitle">Fill in the details below to list your dog</p>
+        </div>
+      </div>
+      <div class="form-body">
+        <span class="form-section-label">Owner Information</span>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="f-owner" placeholder="Your full name"/>
+            <span class="error-msg" id="e-owner">Please enter your name (min 2 chars)</span>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="f-phone" placeholder="10-digit mobile number"/>
+            <span class="error-msg" id="e-phone">Enter valid 10-digit Indian number</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Address *</label>
+          <input type="text" id="f-addr" placeholder="Area, City"/>
+          <span class="error-msg" id="e-addr">Please enter your address</span>
+        </div>
+
+        <span class="form-section-label">Dog Information</span>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Dog's Name *</label>
+            <input type="text" id="f-dogname" placeholder="e.g. Bruno, Bella"/>
+            <span class="error-msg" id="e-dogname">Please enter dog's name</span>
+          </div>
+          <div class="form-group">
+            <label>Breed *</label>
+            <input type="text" id="f-breed" placeholder="e.g. Labrador, Pug"/>
+            <span class="error-msg" id="e-breed">Please enter breed</span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Age (years) *</label>
+            <input type="number" id="f-age" placeholder="e.g. 2" min="0" max="25" step="0.5"/>
+            <span class="error-msg" id="e-age">Enter valid age (0–25)</span>
+          </div>
+          <div class="form-group">
+            <label>Gender *</label>
+            <select id="f-gender">
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+            <span class="error-msg" id="e-gender">Please select gender</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Size *</label>
+          <select id="f-size">
+            <option value="">Select size</option>
+            <option value="small">Small (under 10 kg)</option>
+            <option value="medium">Medium (10–25 kg)</option>
+            <option value="large">Large (25+ kg)</option>
+          </select>
+          <span class="error-msg" id="e-size">Please select size</span>
+        </div>
+        <div class="form-group">
+          <label>Personality Description *</label>
+          <textarea id="f-desc" placeholder="Tell others about your dog's personality, favourite activities…"></textarea>
+          <span class="error-msg" id="e-desc">Please add a description (min 10 chars)</span>
+        </div>
+
+        <span class="form-section-label">Photo</span>
+        <div id="upload-area" class="photo-upload-area">
+          <input type="file" id="f-photo" accept="image/*" onchange="handlePhotoUpload(event)"/>
+          <div class="upload-icon">📷</div>
+          <div class="upload-text">Drop photo here or <span>click to upload</span></div>
+          <div class="upload-hint">JPG, PNG – Max 5MB</div>
+        </div>
+        <div class="photo-preview-wrap" id="preview-wrap">
+          <img id="photo-preview" class="photo-preview" src="" alt="Preview"/>
+          <button class="remove-photo" onclick="removePhoto()">✕ Remove photo</button>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-ghost" onclick="closeModal('form-modal')">Cancel</button>
+          <button class="btn btn-forest" onclick="submitForm()" id="submit-btn">🐾 Save Profile</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRM MODAL ===== -->
+  <div class="modal-overlay" id="confirm-modal" onclick="closeConfirm(event)">
+    <div class="confirm-box">
+      <div class="confirm-icon">🗑️</div>
+      <h3>Delete Profile?</h3>
+      <p>This will permanently remove this dog's profile. This cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn-cancel" onclick="closeModal('confirm-modal')">Keep Profile</button>
+        <button class="btn-danger" onclick="confirmDelete()">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <!-- ===== SCRIPTS (order matters) ===== -->
+  <script src="js/data.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/photo.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/modals.js"></script>
+  <script src="js/crud.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
