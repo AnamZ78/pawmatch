@@ -1,6 +1,6 @@
 #PawMatch – Dog Playdate Platform
 
-A fully frontend-based dog playdate matching platform. No backend, no database – everything runs in the browser using `localStorage`.
+A fully frontend-based dog playdate matching platform.
 
 ---
 
